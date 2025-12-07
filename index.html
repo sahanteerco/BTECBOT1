@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>بوابة التميز BTEC – الدعم الأكاديمي الشامل لطلاب المسار المهني</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="بوابة التميز BTEC – بوت تيليجرام ذكي يقدم دعمًا أكاديميًا شاملًا لطلاب المسار المهني في الأردن: مقيّم ذكي، مدرب ذكي، حلول استرشادية، حاسبة معدل BTEC، ودعم فني بإشراف كادر مختص."
+  />
+
+  <!-- خط عربي جميل -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #2241ff;
+      --primary-dark: #142584;
+      --accent: #ffc400;
+      --background: #050b33;
+      --background-light: #0f1844;
+      --text-main: #ffffff;
+      --text-muted: #c7c9e4;
+      --card-bg: #101a4a;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --danger: #ff4b6a;
+      --success: #17c964;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top left, #263bff 0, #050b33 40%, #020310 100%);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #263bff 0, #050b33 40%, #020310 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ===== رأس الصفحة / النافبار ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 11, 51, 0.94),
+        rgba(5, 11, 51, 0.6),
+        transparent
+      );
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ffc400, #ff8c00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #111;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span:first-child {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-logo-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #ff8c00);
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff8c00);
+      color: #111;
+      font-weight: 700;
+      box-shadow: 0 9px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border-color: rgba(255, 196, 0, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 5, 24, 0.9);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 16px;
+      height: 2px;
+      background: #fff;
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 2px;
+      background: #fff;
+      right: 0;
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      top: 5px;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      padding: 3rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(10, 23, 81, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .badge span {
+      font-size: 0.95rem;
+    }
+
+    .badge strong {
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      line-height: 1.35;
+      margin: 0 0 0.6rem;
+      font-weight: 700;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      max-width: 36rem;
+    }
+
+    .hero-disclaimer {
+      font-size: 0.8rem;
+      color: #ffdede;
+      background: rgba(255, 75, 106, 0.16);
+      border-radius: 0.8rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid rgba(255, 75, 106, 0.65);
+      margin-bottom: 1rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-mini-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-mini-info span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      max-width: 24rem;
+      font-size: 0.8rem;
+    }
+
+    .chip {
+      background: rgba(9, 18, 68, 0.9);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .chip span {
+      font-size: 0.9rem;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-poster {
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      background: #02051c;
+    }
+
+    .hero-poster img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .video-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 12px;
+      right: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(2, 8, 40, 0.96);
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .video-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 0 6px rgba(255, 75, 106, 0.2);
+    }
+
+    /* ===== أقسام عامة ===== */
+
+    section {
+      padding: 2.7rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+      margin: 0.3rem auto 0;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 1.1rem 1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(3, 10, 60, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-tag span {
+      font-size: 0.9rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin: 0 0 0.3rem;
+    }
+
+    .card-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 0.6rem;
+    }
+
+    .card-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-list li {
+      display: flex;
+      gap: 0.35rem;
+      align-items: flex-start;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-list li::before {
+      content: "•";
+      color: var(--accent);
+      margin-top: 0.05rem;
+    }
+
+    /* ===== قسم الفيديو ===== */
+    .video-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      background: radial-gradient(circle, #263bff22, #050b33);
+      border-radius: 22px;
+      padding: 0.9rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      border-radius: 18px;
+      outline: none;
+      border: 0;
+    }
+
+    .bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0.4rem 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .bullets li {
+      display: flex;
+      gap: 0.4rem;
+      margin: 0.15rem 0;
+    }
+
+    .bullets strong {
+      color: var(--accent);
+    }
+
+    /* ===== كيف يعمل البوت ===== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .step {
+      background: rgba(7, 14, 60, 0.95);
+      border-radius: 18px;
+      padding: 0.8rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #ff8c00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-text {
+      color: var(--text-muted);
+    }
+
+    /* ===== الأسعار ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: radial-gradient(circle at top, #263bff33, #050b33);
+      border-radius: 20px;
+      padding: 1.1rem 1rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .price-main {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0.2rem 0 0.1rem;
+    }
+
+    .price-main span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .badge-discount {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(23, 201, 100, 0.15);
+      border: 1px solid rgba(23, 201, 100, 0.7);
+      color: var(--success);
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tick-list {
+      list-style: none;
+      padding: 0.4rem 0 0;
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tick-list li {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .tick {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      font-size: 0.85rem;
+    }
+
+    .faq-item {
+      background: rgba(5, 13, 55, 0.96);
+      border-radius: 16px;
+      padding: 0.75rem 0.8rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .faq-q {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-a {
+      color: var(--text-muted);
+    }
+
+    /* ===== تواصل ===== */
+    .contact {
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(3, 11, 60, 0.9);
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+    }
+
+    .contact-pill strong {
+      color: var(--accent);
+    }
+
+    .contact-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #111;
+      border: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 1rem 0 1.3rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      background: rgba(0, 0, 0, 0.35);
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    /* ===== Responsive ===== */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .video-section,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.1rem;
+      }
+
+      .video-badge {
+        position: static;
+        margin-top: 0.7rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-menu-open .nav-links {
+        position: absolute;
+        top: 54px;
+        right: 0.8rem;
+        left: 0.8rem;
+        background: rgba(5, 11, 51, 0.98);
+        border-radius: 16px;
+        border: 1px solid var(--border-soft);
+        padding: 0.6rem 0.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- ===== Header ===== -->
+    <header>
+      <div class="container">
+        <nav class="nav" id="nav">
+          <div class="nav-logo">
+            <div class="nav-logo-mark">B</div>
+            <div class="nav-logo-text">
+              <span>بوابة التميز</span>
+              <span>BTEC – الأردن</span>
+            </div>
+          </div>
+
+          <div class="nav-links">
+            <a href="#hero">الرئيسية</a>
+            <a href="#services">الخدمات</a>
+            <a href="#how-it-works">كيف يعمل البوت؟</a>
+            <a href="#pricing">الأسعار</a>
+            <a href="#faq">الأسئلة الشائعة</a>
+            <a href="#contact">تواصل معنا</a>
+          </div>
+
+          <div class="nav-cta">
+            <a href="https://t.me/BTECforStudent_Bot" target="_blank" class="btn btn-primary">
+              🚀 جرّب البوت الآن
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+              <span></span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <main>
+      <section class="hero" id="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="badge">
+                <span>🧠</span>
+                <span><strong>خدمة ذكية</strong> مصممة خصيصًا لطلاب BTEC في الأردن</span>
+              </div>
+
+              <h1 class="hero-title">
+                الدعم الأكاديمي الشامل<br />
+                <span>لطلاب BTEC في المسار المهني</span>
+              </h1>
+
+              <p class="hero-subtitle">
+                بوابة إلكترونية متكاملة عبر تيليجرام، تساعدك على فهم المهام الرسمية،
+                تحسين تقاريرك، وتخطّي معايير BTEC بثقة – دون تقديم حلول جاهزة للتسليم.
+              </p>
+
+              <div class="hero-disclaimer">
+                <strong>ملاحظة مهمة:</strong> لا نقدّم حلولًا جاهزة لتسليمها للمدرسة؛
+                بل نقدّم دعمًا أكاديميًا استرشاديًا يساعدك على فهم المطلوب وتحسين عملك،
+                والدرجة الرسمية يحدّدها المقيّم/المعلّم المعتمد فقط.
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="https://t.me/BTECforStudent_Bot" target="_blank" class="btn btn-primary">
+                  ✨ الدخول إلى بوت بوابة التميز
+                </a>
+                <a href="#pricing" class="btn btn-outline">
+                  💳 عرض الأسعار والخصم الحالي
+                </a>
+              </div>
+
+              <div class="hero-mini-info">
+                <span>✔</span>
+                يدعم تخصصات: الهندسي، تكنولوجيا المعلومات، إدارة الأعمال، الضيافة، الزراعـي.
+              </div>
+
+              <div class="hero-highlights">
+                <div class="chip">
+                  <span>🧾</span>
+                  مقيّم ذكي للمهام وفق معايير BTEC
+                </div>
+                <div class="chip">
+                  <span>🎓</span>
+                  مدرّب ذكي يشرح المعايير للطالب
+                </div>
+                <div class="chip">
+                  <span>📚</span>
+                  مهام وحلول استرشادية منسّقة
+                </div>
+                <div class="chip">
+                  <span>📊</span>
+                  حاسبة معدل مواد التخصص BTEC
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="hero-poster">
+                <!-- غيّر المسار للصورة من جهازك / استضافتك -->
+                <img src="assets/btec-poster.png" alt="إعلان بوابة التميز BTEC" />
+              </div>
+              <div class="video-badge">
+                <div class="video-dot"></div>
+                <div>
+                  <div style="font-size: 0.78rem;">فيديو تعريفي قصير</div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">
+                    شاهد كيف يعمل البوت في أقل من دقيقة 👇
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== الخدمات الرئيسية ===== -->
+      <section id="services">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">الخدمات الرئيسية</div>
+            <h2 class="section-title">ماذا تقدّم بوابة التميز لطلاب BTEC؟</h2>
+            <p class="section-subtitle">
+              تم تصميم النظام بالكامل بناءً على المعايير الرسمية لوحدات BTEC في الأردن،
+              مع مراعاة خصوصية كل تخصص ومرحلة (عاشر، أول ثانوي، ثاني ثانوي).
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <!-- مقيّم ذكي -->
+            <article class="card">
+              <div class="card-tag">
+                <span>🧠</span>
+                <span>المقيّم الذكي</span>
+              </div>
+              <h3 class="card-title">تقييم استرشادي لمهامك وفق معايير BTEC</h3>
+              <p class="card-text">
+                ترفع ملف المهمة (Word / PowerPoint / Excel) مع أي نصوص إضافية،
+                والمقيّم الذكي يقرأ عملك ويقارنها بمعايير الوحدة المختارة (وأهداف A/B/C).
+              </p>
+              <ul class="card-list">
+                <li>تقرير بمعايير P / M / D لكل وحدة، وحالة كل معيار: متحقق / جزئي / غير متحقق.</li>
+                <li>تعليقات قصيرة بالعربية توضح سبب التقييم لكل معيار.</li>
+                <li>تقدير تقريبي لدرجة الوحدة (U / P / M / D) بناءً على المعايير المتحققة.</li>
+                <li>نصائح عملية للوصول إلى الدرجة الأعلى في المهمة.</li>
+              </ul>
+            </article>
+
+            <!-- مدرب ذكي -->
+            <article class="card">
+              <div class="card-tag">
+                <span>🎓</span>
+                <span>المدرّب الذكي</span>
+              </div>
+              <h3 class="card-title">شرح مبسّط لكل معيار وخطوات تطبيقية</h3>
+              <p class="card-text">
+                تختار الوحدة والمعيار (P / M / D)، والمدرّب الذكي يقدّم لك شرحًا بلغة الطالب،
+                مع خطوات عملية وأمثلة وأخطاء شائعة.
+              </p>
+              <ul class="card-list">
+                <li>فهم معنى كل معيار بطريقة بسيطة وواضحة.</li>
+                <li>خطوات عملية 1،2،3 تساعدك على كتابة تقرير قوي أو تنفيذ مهمة عملية.</li>
+                <li>أمثلة تطبيقية مرتبطة بتخصصك (هندسي، IT، إدارة، ضيافة، زراعي).</li>
+                <li>قائمة تحقق سريعة قبل تسليم المهمة لتتأكد أنك لم تنس شيئًا مهمًا.</li>
+              </ul>
+            </article>
+
+            <!-- حلول استرشادية -->
+            <article class="card">
+              <div class="card-tag">
+                <span>📚</span>
+                <span>مهام وحلول استرشادية</span>
+              </div>
+              <h3 class="card-title">نماذج مهام وحلول رسمية سابقة بصيغة تعليمية</h3>
+              <p class="card-text">
+                مكتبة مهام استرشادية وحلول منسّقة بحسب الوحدات، لتفهم شكل المهمة
+                ومتطلبات الدليل، لا لنسخها حرفيًا.
+              </p>
+              <ul class="card-list">
+                <li>مهام رسمية أو استرشادية من سنوات سابقة لكل تخصص ووحدة.</li>
+                <li>حلول استرشادية كاملة توضّح مستوى إجابة يحقّق المعايير.</li>
+                <li>تأكيد واضح على منع النسخ الحرفي والالتزام بالأمانة الأكاديمية.</li>
+                <li>إرشاد حول كيف تبني مهمتك الخاصة مستفيدًا من النموذج.</li>
+              </ul>
+            </article>
+
+            <!-- كتب ومواد -->
+            <article class="card">
+              <div class="card-tag">
+                <span>📘</span>
+                <span>الكتب والمواد الرقمية</span>
+              </div>
+              <h3 class="card-title">وصول سريع لكتبك وموادك لكل صف وتخصص</h3>
+              <p class="card-text">
+                عبر البوت، يمكنك تحميل الكتب الرسمية والملفات المساندة الخاصة بصفك
+                وتخصصك مباشرة من تيليجرام.
+              </p>
+              <ul class="card-list">
+                <li>تنظيم المواد حسب الصف والتخصص (هندسي، IT، إدارة، ضيافة، زراعي).</li>
+                <li>مجلدات جاهزة للكتب والأنشطة والملفات الإضافية.</li>
+                <li>تحديثات مرنة عند صدور نسخ جديدة من المواد.</li>
+              </ul>
+            </article>
+
+            <!-- حاسبة معدل BTEC -->
+            <article class="card">
+              <div class="card-tag">
+                <span>📊</span>
+                <span>حاسبة معدل مواد التخصص</span>
+              </div>
+              <h3 class="card-title">احسب تأثير مواد التخصص على معدلك بسهولة</h3>
+              <p class="card-text">
+                أداة داخل البوت لطلبة الأول والثاني الثانوي، تحسب معدل مواد التخصص BTEC
+                (الـ 70٪) بناءً على درجات P / M / D لكل وحدة.
+              </p>
+              <ul class="card-list">
+                <li>تدخل الدرجة لكل مادة (P / M / D) حسب نتيجة المدرسة.</li>
+                <li>تحسب الأداة المعدل الموزون وفق عدد الحصص لكل وحدة.</li>
+                <li>تعطيك نظرة واضحة عن مدى تأثير مواد التخصص على نتيجتك النهائية.</li>
+              </ul>
+            </article>
+
+            <!-- دعم فني -->
+            <article class="card">
+              <div class="card-tag">
+                <span>🛠️</span>
+                <span>دعم فني واستشارة</span>
+              </div>
+              <h3 class="card-title">قناة تواصل مع فريق الإشراف على المسار المهني</h3>
+              <p class="card-text">
+                نموذج دعم داخل البوت يسمح لك بإرسال استفسارات تقنية أو أسئلة مرتبطة
+                باستخدام البوت، مع متابعة من فريق مختص.
+              </p>
+              <ul class="card-list">
+                <li>استفسارات حول الدخول للقنوات الصفية واستخدام الخدمات.</li>
+                <li>متابعة أعطال أو ملاحظات لتحسين تجربة الطلبة والمعلمين.</li>
+                <li>لا يقدّم الفريق قرارات رسمية للدرجات، بل دعمًا استرشاديًا فقط.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== فيديو تعريفي ===== -->
+      <section>
+        <div class="container">
+          <div class="video-section">
+            <div class="video-wrapper">
+              <!-- غيّر المسار إلى الفيديو الذي أرسلته لي -->
+              <video src="assets/promo.mp4" controls preload="metadata" poster="assets/btec-poster.png"></video>
+            </div>
+            <div>
+              <div class="section-eyebrow">شاهد البوت من الداخل</div>
+              <h2 class="section-title" style="text-align: right; margin-bottom: 0.4rem;">
+                جولة سريعة داخل بوابة التميز
+              </h2>
+              <p class="section-subtitle" style="text-align: right; margin: 0 0 0.5rem;">
+                الفيديو يعرّفك على خطوات استخدام البوت من لحظة التحقق من الاشتراك
+                إلى تقييم أول مهمة لك بالمقيّم الذكي.
+              </p>
+              <ul class="bullets">
+                <li><strong>تفعيل الاشتراك:</strong> ربط الطالب بقناته الصفية حسب الصف والتخصص.</li>
+                <li><strong>اختيار الوحدة:</strong> تصفّح وحدات BTEC لكل تخصص بشكل منظم.</li>
+                <li><strong>رفع المهمة:</strong> إرسال الملفات والنصوص بسهولة من داخل تيليجرام.</li>
+                <li><strong>استلام التقرير:</strong> تقرير مفصل بنقاط القوة والضعف والمعايير المتحققة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== كيف يعمل البوت؟ ===== -->
+      <section id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">كيف يعمل النظام؟</div>
+            <h2 class="section-title">خطوات استخدام بوابة التميز</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-title">تفعيل الاشتراك وتحديد التخصص</div>
+              <div class="step-text">
+                تحصل على كود اشتراك من المدرسة أو المركز، تدخله في البوت، فيتم ربطك
+                بقناة صفك وفق الصف والتخصص (الهندسي، IT، إدارة الأعمال، الضيافة، الزراعي).
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-title">اختيار الوحدة والخدمة</div>
+              <div class="step-text">
+                تختار وحدة BTEC التي تعمل عليها، ثم تختار الخدمة المناسبة:
+                مقيّم ذكي للمهمة، مدرب ذكي لشرح معيار، مهام استرشادية، أو حاسبة المعدل.
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-title">إرسال الملفات / السؤال</div>
+              <div class="step-text">
+                ترفع ملفات المهمة (Word / PowerPoint / Excel) والنصوص الإضافية، أو
+                تختار معيارًا معينًا للحصول على شرح تفصيلي من المدرّب الذكي.
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-title">استلام تقرير إرشادي وتحسين عملك</div>
+              <div class="step-text">
+                تحصل على تقرير واضح بالمقاييس والمعايير، ونصائح عملية لتحسين
+                عملك قبل التسليم الرسمي للمعلم في المدرسة.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== الأسعار ===== -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">الباقات والأسعار</div>
+            <h2 class="section-title">عرض خاص بمناسبة فتح باب الاشتراك</h2>
+            <p class="section-subtitle">
+              اشتراك واحد يغطي كل خدمات بوابة التميز خلال الفترة الدراسية (حوالي 100 يوم) لجميع وحدات BTEC في تخصصك.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- باقة الفترة الكاملة -->
+            <div class="price-card">
+              <div class="badge-discount">🔥 خصم افتتاحي 30٪</div>
+              <div class="price-label">اشتراك طالب واحد – الفترة الثانية كاملة</div>
+              <div class="price-main">
+                20 دينار أردني
+                <span>/ تقريبًا 100 يوم</span>
+              </div>
+              <div class="price-old">السعر قبل الخصم: 28–30 دينار تقريبًا</div>
+              <p class="price-note">
+                الاشتراك يشمل كل وحدات تخصصك في الفترة، مع تحديثات مستمرة للمحتوى والمهام الاسترشادية.
+              </p>
+
+              <ul class="tick-list">
+                <li><span class="tick">✓</span> استخدام المقيّم الذكي بعدد محدد من المحاولات يوميًا (لمزيد من العدالة بين الطلاب).</li>
+                <li><span class="tick">✓</span> وصول كامل للمدرّب الذكي لشرح المعايير.</li>
+                <li><span class="tick">✓</span> تحميل المهام والحلول الاسترشادية وفق الوحدات.</li>
+                <li><span class="tick">✓</span> حساب معدل مواد التخصص BTEC للصف الأول والثاني الثانوي.</li>
+                <li><span class="tick">✓</span> دعم فني داخل البوت لمشاكل الاشتراك أو الاستخدام.</li>
+              </ul>
+
+              <div style="margin-top: 0.8rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <a href="https://t.me/BTECforStudent_Bot" class="btn btn-primary" target="_blank">
+                  اشترك الآن عبر البوت
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                  تواصل مع الإدارة للتفاصيل
+                </a>
+              </div>
+            </div>
+
+            <!-- ملاحظات -->
+            <div class="price-card">
+              <div class="price-label">ضوابط مهمة</div>
+              <p class="price-note">
+                للحفاظ على العدالة الأكاديمية وتوافقًا مع سياسة BTEC، تم تصميم النظام
+                كـ <strong>أداة دعم استرشادية</strong> وليس بديلًا عن تقييم المعلم.
+              </p>
+
+              <ul class="tick-list">
+                <li><span class="tick">!</span> المقيّم الذكي يعطي نتيجة تقريبية وارشادية فقط، والدرجة الرسمية تعتمد على المعلم.</li>
+                <li><span class="tick">!</span> يمنع استخدام الحلول الاسترشادية كحل جاهز للتسليم؛ أي نسخ حرفي قد يعرّض الطالب للمساءلة.</li>
+                <li><span class="tick">!</span> يحق للإدارة إيقاف أو إلغاء اشتراك أي حساب يستخدم المحتوى بصورة مخالفة للأمانة الأكاديمية.</li>
+                <li><span class="tick">!</span> يمكن الاتفاق مع المدارس/المراكز على اشتراكات جماعية بأسعار خاصة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FAQ ===== -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">الأسئلة الشائعة</div>
+            <h2 class="section-title">قبل أن تشترك… اقرأ هذه النقاط</h2>
+          </div>
+
+          <div class="faq-grid">
+            <div class="faq-item">
+              <div class="faq-q">هل بوابة التميز تعطي الحل النهائي للمهمة؟</div>
+              <div class="faq-a">
+                لا، ولا ننصح بذلك. الفكرة هي أن تتعلم كيف تكتب مهمتك بنفسك، بمساعدة
+                نماذج استرشادية، وملاحظات المقيّم الذكي والمدرّب الذكي. المهم أن تكون
+                المهمة التي تسلّمها للمدرسة من إنتاجك أنت.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">هل النتيجة التي يعطيها المقيّم الذكي هي نتيجتي الرسمية؟</div>
+              <div class="faq-a">
+                لا. المقيّم الذكي يعطي تقديرًا تقريبيًا لحالتك وفق المعايير،
+                بهدف مساعدتك على تحسين المهمة قبل التسليم. الدرجة الرسمية للوحدة
+                تعتمد على تقييم المعلم وإجراءات المراجعة وضبط الجودة في المدرسة والجهة المانحة.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">هل الخدمة متاحة لكل تخصصات المسار المهني؟</div>
+              <div class="faq-a">
+                نعم، تدعم بوابة التميز المسارات: الهندسي، تكنولوجيا المعلومات، إدارة الأعمال،
+                الضيافة، والزراعـي، مع تخصيص الوحدات والمعايير والمهام لكل تخصص وصف.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">هل يمكن للمعلمين الاستفادة من البوت؟</div>
+              <div class="faq-a">
+                نعم، يمكن للمعلمين الاستفادة من المقيّم الذكي والمدرّب الذكي والمهام الاسترشادية
+                كأدوات مساعدة في التخطيط للدرس، أو تدريب الطلبة على فهم المعايير بشكل أعمق.
+                يمكن أيضًا توفير ترتيبات خاصة لاشتراكات جماعية للمدارس.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== تواصل ===== -->
+      <section id="contact">
+        <div class="container">
+          <div class="contact">
+            <div class="section-eyebrow">تواصل معنا</div>
+            <h2 class="section-title" style="margin-bottom: 0.4rem;">جاهزون للإجابة عن استفساراتك</h2>
+            <p class="section-subtitle" style="margin-bottom: 0.5rem;">
+              للاستفسار عن الاشتراك الفردي أو الجماعي، أو للتنسيق مع مدارس ومراكز BTEC،
+              يمكنك التواصل مباشرة عبر الواتساب أو من خلال البوت.
+            </p>
+
+            <div class="contact-row">
+              <a
+                href="https://wa.me/962795459833"
+                target="_blank"
+                class="contact-pill contact-whatsapp"
+              >
+                📱 واتساب: 0795459833
+              </a>
+
+              <div class="contact-pill">
+                <strong>بوت تيليجرام:</strong>
+                <a href="https://t.me/BTECforStudent_Bot" target="_blank">@YOUR_BOT_LINK</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> بوابة التميز BTEC – جميع الحقوق محفوظة.  
+        هذا الموقع للتعريف بالخدمة، ولا يمثّل الجهة المانحة رسميًا.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // سنة تلقائية في الفوتر
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // قائمة الجوال
+    const nav = document.getElementById("nav");
+    const navToggle = document.getElementById("navToggle");
+
+    navToggle?.addEventListener("click", () => {
+      nav.classList.toggle("nav-menu-open");
+    });
+
+    // إغلاق القائمة بعد اختيار عنصر
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => nav.classList.remove("nav-menu-open"));
+    });
+  </script>
+</body>
+</html>
